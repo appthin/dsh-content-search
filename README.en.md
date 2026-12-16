@@ -50,8 +50,9 @@ each side, and the link becomes 「Show less」.
 
 ## Installation
 
-**Requirements:** DSH >= 0.1.6-alpha.1 and < 0.3.0 (tested on 0.2.1-rc.5). DSH itself requires
-Node.js >= 24.2.0 and Git >= 2.31.0.
+**Requirements:** DSH >= 0.2.0 (`engines.dsh` reads `>=0.2.0-0`, so prereleases from 0.2.0 on count too; there
+is no upper bound). Tested on 0.2.1-rc.5 and 0.3.0-rc.2. DSH itself requires Node.js >= 24.2.0 and
+Git >= 2.31.0.
 
 **Desktop:** install from inside the app (the Desktop profile is managed exclusively by Electron, so
 `dsh plugin --profile desktop` is rejected).

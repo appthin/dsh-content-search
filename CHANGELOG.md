@@ -6,6 +6,27 @@
 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循
 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.0.2] - 2026-12-16
+
+### Fixed
+
+- **版本门槛只看下限，不再封顶。** `engines.dsh` 与 `peerDependencies` 原来写的是
+  `>=0.1.6-alpha.1 <0.3.0`。DSH 用 `includePrerelease: true` 判定，所以 `0.3.0-rc.2` 这类
+  预发布版还能装；但 `0.3.0` 正式版会被直接拒绝安装（`incompatible-version`）。
+  现在两条都改为 **`>=0.2.0-0`**：下限抬到 0.2.0（0.2.0 之前的宿主没测过，不再声称支持），
+  上限取消——本插件已在 DSH 0.3.0-rc.2 上适配通过，不必为将来的版本预留封顶。
+  `-0` 后缀让 `0.2.0-beta` 这类 0.2.0 的预发布版也能装上，而 `0.1.x` 会被正确拒绝。
+  已在 DSH 0.3.0-rc.2 桌面版实测安装与运行。README 的「版本要求」同步改为 **DSH >= 0.2.0**。
+
+### Verified
+
+- **DSH 0.3.0-rc.2 上的接口面全部核对通过**，无需改代码：`conversation.session.header.utilities`
+  列表席位、`sidebarRightTabs.register` 两步注册、`sidebar.right.pane.tab` 与
+  `sidebar.right.pane.tab.title` 键位、`ctx.sidebarRight.openTab/openTabIn/tabsIn/focus/toggleExpanded`、
+  `ctx.sessions.binding()` 的 `eventSource`、`ISession.loadThrough`/`loadOlder`、
+  Chat 行上的 `[data-chat-node-key]`/`[data-chat-anchor-key]`、以及宿主 `ctx.connection.fetch.register`
+  的只读搜索路由都仍在。
+
 ## [1.0.1] - 2026-11-06
 
 ### Fixed

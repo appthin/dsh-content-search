@@ -6,6 +6,31 @@ Every notable change to this plugin is recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the version numbers follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-16
+
+### Fixed
+
+- **The version requirement now has a lower bound only, with no ceiling.**
+  `engines.dsh` and `peerDependencies` both said `>=0.1.6-alpha.1 <0.3.0`. DSH evaluates ranges with
+  `includePrerelease: true`, so a prerelease such as `0.3.0-rc.2` still installed; but a final `0.3.0`
+  was refused outright (`incompatible-version`).
+  Both now read **`>=0.2.0-0`**: the floor moves to 0.2.0 (releases before it were never tested and are
+  no longer claimed) and the ceiling is gone — the plugin is verified against DSH 0.3.0-rc.2, so no
+  upper bound is held in reserve for future versions. The `-0` suffix also admits 0.2.0 prereleases
+  such as `0.2.0-beta`, while `0.1.x` is correctly refused.
+  Verified by installing and running on DSH 0.3.0-rc.2 Desktop. The README requirement line now reads
+  **DSH >= 0.2.0**.
+
+### Verified
+
+- **Every surface the plugin touches still exists on DSH 0.3.0-rc.2, so no code changed**: the
+  `conversation.session.header.utilities` list seat, the two-stage `sidebarRightTabs.register` plus
+  `sidebar.right.pane.tab` and `sidebar.right.pane.tab.title` keys,
+  `ctx.sidebarRight.openTab/openTabIn/tabsIn/focus/toggleExpanded`, the `eventSource` on
+  `ctx.sessions.binding()`, `ISession.loadThrough`/`loadOlder`, the `[data-chat-node-key]` and
+  `[data-chat-anchor-key]` attributes on Chat rows, and the Host `ctx.connection.fetch.register`
+  read-only search route.
+
 ## [1.0.1] - 2026-11-06
 
 ### Fixed

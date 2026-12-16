@@ -1,6 +1,6 @@
 {
   "name": "dsh-content-search",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
   "description": "Search the current conversation — the loaded window or the whole history — highlight every keyword in yellow, and jump to a match.",
   "license": "MIT",
@@ -45,10 +45,10 @@
     "highlight"
   ],
   "engines": {
-    "dsh": ">=0.1.6-alpha.1 <0.3.0"
+    "dsh": ">=0.2.0-0"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh": ">=0.1.6-alpha.1 <0.3.0"
+    "@deepseek-ai/dsh": ">=0.2.0-0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh": {

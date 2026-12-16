@@ -44,7 +44,8 @@ order 15），和其他会话工具同一行。
 
 ## 安装
 
-**版本要求：** DSH >= 0.1.6-alpha.1 且 < 0.3.0（已在 0.2.1-rc.5 上测试）。DSH 自身依赖 Node.js >= 24.2.0 与 Git >= 2.31.0。
+**版本要求：** DSH >= 0.2.0（`engines.dsh` 写作 `>=0.2.0-0`，因此 0.2.0 起的预发布版也算；不设上限）。
+已在 0.2.1-rc.5 与 0.3.0-rc.2 上测试。DSH 自身依赖 Node.js >= 24.2.0 与 Git >= 2.31.0。
 
 **Desktop：** 在应用内安装（Desktop 的 profile 由 Electron 独占管理，`dsh plugin --profile desktop` 会被拒绝）。
 
