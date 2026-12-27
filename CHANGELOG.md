@@ -6,6 +6,28 @@
 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循
 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.0.3] - 2026-12-28
+
+### Verified
+
+- **DSH 0.4.0-rc.1 上适配通过，代码无需改动。** 逐条核对了 0.4.0 各 alpha/rc 的升级指南里会影响本插件的条目：
+  `session-search-service`（侧边栏搜索改由 `ctx.sessionSearch` 提供）、`session-search-remote-stream`
+  （`session/search` 移除）、`conversation-scroll-marks`、`transcript-width-variables`、
+  `cordis-associate-colon`、`cordis-event-options`——本插件要么没用这些接口，要么用法不受影响
+  （插件用的是 `--dsw-*` 主题变量，不是 `--dsh-chat-*` 宽度变量）。
+  在 DSH 0.4.0-rc.1 桌面版上实测：`content-search-button`（order 15）与 `sidebar.right.pane.tab` /
+  `sidebar.right.pane.tab.title` 的 `content-search/panel` 注册均为 active；面板能打开；「已加载」与
+  「整段历史」（宿主只读路由 + `sessionQuery.filterEvents`）都能返回命中；`ctx.sidebarRight` 的
+  `openTab/openTabIn/tabsIn/focus/isExpanded/toggleExpanded`、`ctx.sessions.binding()` 的 `eventSource`、
+  `ISession.loadThrough`/`loadOlder`、Chat 快照的 `node.key`/`anchorSeq`、Chat 行上的 `data-chat-flow` /
+  `data-chat-node-key` / `data-chat-anchor-key` / `data-chat-turn` 都仍在。
+
+### Changed
+
+- **版本要求保持开放：`engines.dsh` 与 `peerDependencies` 仍为 `>=0.2.0-0`**，不设上限——只要 DSH
+  不低于 0.2.0（含 0.2.0 起的预发布版）即可安装，0.4.0-rc.1 与之后的版本都在范围内。
+  README 的已测版本列表补上 0.4.0-rc.1。
+
 ## [1.0.2] - 2026-12-16
 
 ### Fixed

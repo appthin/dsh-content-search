@@ -6,6 +6,29 @@ Every notable change to this plugin is recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the version numbers follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2026-12-28
+
+### Verified
+
+- **Adapted to DSH 0.4.0-rc.1 with no code changes.** Checked every 0.4.0 alpha/rc upgrade-guide item that
+  could touch this plugin — `session-search-service` (sidebar content search moved to `ctx.sessionSearch`),
+  `session-search-remote-stream` (`session/search` removed), `conversation-scroll-marks`,
+  `transcript-width-variables`, `cordis-associate-colon`, `cordis-event-options` — and none of them affects
+  the plugin (it uses `--dsw-*` theme tokens, not the `--dsh-chat-*` width variables).
+  Verified on DSH 0.4.0-rc.1 Desktop: the `content-search-button` seat (order 15) and both
+  `content-search/panel` registrations under `sidebar.right.pane.tab` and `sidebar.right.pane.tab.title`
+  are active; the panel opens; both "Loaded" and "Full history" (Host read-only route +
+  `sessionQuery.filterEvents`) return hits; `ctx.sidebarRight`'s
+  `openTab/openTabIn/tabsIn/focus/isExpanded/toggleExpanded`, `ctx.sessions.binding()`'s `eventSource`,
+  `ISession.loadThrough`/`loadOlder`, Chat snapshot `node.key`/`anchorSeq`, and the Chat row attributes
+  `data-chat-flow` / `data-chat-node-key` / `data-chat-anchor-key` / `data-chat-turn` all still exist.
+
+### Changed
+
+- **The version requirement stays open: `engines.dsh` and `peerDependencies` remain `>=0.2.0-0`**, with no
+  upper bound — any DSH from 0.2.0 (prereleases included) upward can install it, and 0.4.0-rc.1 and later
+  are in range. The README tested-version list now includes 0.4.0-rc.1.
+
 ## [1.0.2] - 2026-12-16
 
 ### Fixed
